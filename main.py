@@ -1,0 +1,18 @@
+#Use fpdf library to import FPDF Class to create PDF object instances
+from fpdf import FPDF
+import pandas as pd
+
+#Create a PDF instance using class FPDF (P = Portrait, L = Landscape)
+pdf = FPDF(orientation="P", unit="mm", format="A4")
+
+df = pd.read_csv("topics.csv")
+for index, row in df.iterrows():
+    pdf.add_page()
+
+    #Set font, Define color of text and add text through cells
+    pdf.set_font(family="Times", style="B", size=12)
+    pdf.set_text_color(100, 100, 100) #for only red (254, 0, 0)
+    pdf.cell(w=0, h=12, txt=row["Topic"], align='L', ln=1)
+    pdf.line(10,21, 200, 21)
+
+pdf.output("output.pdf")
